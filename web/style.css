@@ -1,0 +1,127 @@
+:root {
+  --main: #36ff9f;
+  --main-soft: rgba(54, 255, 159, 0.14);
+  --main-glow: rgba(54, 255, 159, 0.35);
+  --bg: rgba(14, 16, 18, 0.88);
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #f2f5f4;
+  --offset: 2.5vh;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  font-family: 'Poppins', 'Segoe UI', Roboto, Arial, sans-serif;
+  user-select: none;
+}
+
+.textui {
+  position: fixed;
+  display: flex;
+  align-items: center;
+  gap: 0.9vh;
+  padding: 1vh 1.4vh 1vh 1.1vh;
+  min-height: 4.4vh;
+  max-width: 42vh;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 0.6vh;
+  color: var(--text);
+  font-size: 1.45vh;
+  font-weight: 500;
+  line-height: 1.35;
+  box-shadow: 0 0.6vh 2vh rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.3s;
+}
+
+.textui.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none !important;
+  transition-delay: 0s;
+}
+
+.textui-accent {
+  align-self: stretch;
+  width: 0.3vh;
+  min-height: 2.4vh;
+  border-radius: 1vh;
+  background: var(--main);
+  box-shadow: 0 0 1vh var(--main-glow);
+  flex-shrink: 0;
+}
+
+.textui-content {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5vh;
+  word-break: break-word;
+}
+
+.textui-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.8vh;
+  height: 2.8vh;
+  padding: 0 0.8vh;
+  border-radius: 0.5vh;
+  background: var(--main-soft);
+  border: 1px solid var(--main);
+  color: var(--main);
+  font-size: 1.35vh;
+  font-weight: 700;
+  letter-spacing: 0.04vh;
+  text-transform: uppercase;
+  box-shadow: 0 0 1.2vh var(--main-soft), inset 0 0 0.6vh var(--main-soft);
+  flex-shrink: 0;
+}
+
+.textui[data-position='left'] {
+  left: var(--offset);
+  top: 50%;
+  margin-top: -2.2vh;
+  transform: translateX(-3vh);
+}
+
+.textui[data-position='right'] {
+  right: var(--offset);
+  top: 50%;
+  margin-top: -2.2vh;
+  transform: translateX(3vh);
+}
+
+.textui[data-position='top'] {
+  left: 50%;
+  top: var(--offset);
+  margin-left: -10vh;
+  transform: translateY(-2vh);
+}
+
+.textui[data-position='bottom'] {
+  left: 50%;
+  bottom: var(--offset);
+  margin-left: -10vh;
+  transform: translateY(2vh);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .textui {
+    transition: opacity 0.15s linear;
+  }
+}
