@@ -28,7 +28,7 @@ This project is distributed under the terms of the **GNU General Public License 
 GNU GENERAL PUBLIC LICENSE
 Version 3, 29 June 2007
 
-Copyright (C) 2026 katanadesk
+Copyright (C) 2026 Katana Scripts
 Everyone is permitted to copy and distribute verbatim copies
 of this license document, but changing it is not allowed.
 

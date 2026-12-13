@@ -3,9 +3,9 @@ game 'gta5'
 lua54 'yes'
 
 name 'katana_textui'
-author 'katanadesk'
+author 'Katana Scripts'
 description 'Simple TextUI'
-repository 'https://github.com/katanadesk/katana_textui'
+repository 'https://github.com/Katana Scripts/katana_textui'
 version '1.0.0'
 
 client_scripts {
